@@ -13,7 +13,7 @@ const CLES = {
   run: 'pdc2_run',
   version: 'pdc2_version',
 };
-const VERSION_DONNEES = 2;
+const VERSION_DONNEES = 3;
 const V1 = {
   sessions: 'pause_champion_sessions',
   history: 'pause_champion_history',
@@ -93,6 +93,13 @@ function mettreAJourDonnees() {
     });
     // Alerte avant la reprise : 15 s par défaut (choix 10, 15 ou 20 s)
     if (![10, 15, 20].includes(donnees.reglages.avantS) || donnees.reglages.avantS === 10) donnees.reglages.avantS = 15;
+  }
+  if (v < 3) {
+    // Les séances A et B avaient des noms trop proches : on les nomme d’après leurs exercices phares
+    const noms3 = { sa: [['Pecs, triceps, dos', 'Séance A — Pecs, triceps, dos'], 'Dips & tractions'], sb: [['Pecs, biceps, dos', 'Séance B — Pecs, biceps, dos'], 'Pompes lestées & rowing'] };
+    donnees.seances.forEach(s => { const n = noms3[s.id]; if (n && n[0].includes(s.nom)) s.nom = n[1]; });
+    // L’écran ne doit plus s’éteindre pendant que l’app est ouverte
+    donnees.reglages.ecran = true;
   }
   ecrire(CLES.version, VERSION_DONNEES);
   sauver();

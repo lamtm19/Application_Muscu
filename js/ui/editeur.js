@@ -8,6 +8,16 @@ import { duree, enMinutes, nbExos, mmss, trouver, baseDe, creerCircuit, clone } 
 import { illu } from '../illustrations.js';
 import { esc, ICONES, feuille, champTemps, lireTemps } from './commun.js';
 
+/* Flèches pour changer l'ordre (premier : pas de « monter », dernier : pas de « descendre ») */
+const FLECHE = d => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"></path></svg>`;
+function fleches(id, idx, total, nom) {
+  if (total < 2) return '';
+  return `<div class="fleches">
+    <button aria-label="Monter ${esc(nom)}" data-action="deplacer" data-id="${id}" data-d="-1" ${idx === 0 ? 'disabled' : ''}>${FLECHE('M6 15l6-6 6 6')}</button>
+    <button aria-label="Descendre ${esc(nom)}" data-action="deplacer" data-id="${id}" data-d="1" ${idx === total - 1 ? 'disabled' : ''}>${FLECHE('M6 9l6 6 6-6')}</button>
+  </div>`;
+}
+
 /* ---------- Rendu ---------- */
 export function rendu() {
   const D = etat.draft;
@@ -27,11 +37,13 @@ export function rendu() {
           <div class="circuit-haut">
             <span class="circuit-nom">${esc(x.nom || 'Circuit')}</span>
             <span class="x-grand">x${x.tours}</span>
+            ${fleches(x.id, i, n, x.nom || 'Circuit')}
             <button class="btn-reglage" aria-label="Réglages du circuit" data-action="ouvrir" data-id="${x.id}">${ICONES.reglages}</button>
           </div>
-          ${x.exos.map(c => `<div class="circuit-exo">
+          ${x.exos.map((c, j) => `<div class="circuit-exo">
             <span class="vignette v48">${illu(c.kind, 46, 34)}</span>
             <span class="circuit-exo-nom">${esc(c.nom)}</span>
+            ${fleches(c.id, j, x.exos.length, c.nom)}
             <button class="btn-reglage-discret" aria-label="Réglages de l’exercice" data-action="ouvrir" data-id="${c.id}">${ICONES.reglages.replace(/20/g, '18')}</button>
           </div>`).join('')}
           <button class="btn-ajout-circuit" data-action="ajouterAuCircuit" data-id="${x.id}">+ Ajouter au circuit</button>
@@ -48,6 +60,7 @@ export function rendu() {
         <div class="carte-exo">
           <span class="carte-exo-nom">${esc(x.nom)}</span>
           <span class="x-grand">x${x.series}</span>
+          ${fleches(x.id, i, n, x.nom)}
           <button class="btn-reglage" aria-label="Réglages de l’exercice" data-action="ouvrir" data-id="${x.id}">${ICONES.reglages}</button>
         </div>
       </div>`;
@@ -218,6 +231,14 @@ export const actions = {
   ...feuilleExoActions.actions,
   retourEditeur: () => aller('accueil', { draft: null, sheetId: null }),
   ouvrir: el => { etat.sheetId = el.dataset.id; rendre(); },
+  // Échange l'élément avec son voisin (dans la séance, ou à l'intérieur de son circuit)
+  deplacer: el => upd(d => {
+    const f = trouver(d, el.dataset.id);
+    if (!f) return;
+    const j = f.idx + +el.dataset.d;
+    if (j < 0 || j >= f.liste.length) return;
+    [f.liste[f.idx], f.liste[j]] = [f.liste[j], f.liste[f.idx]];
+  }),
   fermerFeuille: () => { etat.sheetId = null; rendre(); },
   retirerExo: () => { majFeuille((o, f) => f.liste.splice(f.idx, 1)); etat.sheetId = null; rendre(); },
   reposApres: el => upd(d => { const it = d.items[+el.dataset.i]; it.reposApres = Math.max(0, Math.min(900, it.reposApres + +el.dataset.d)); }),

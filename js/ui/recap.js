@@ -16,17 +16,21 @@ let feuilleNotif = null; // null | 'demander' | 'installer'
 
 export function rendu() {
   const R = etat.recap;
-  const items = R.items.map(x => x.type === 'circuit'
-    ? `<div class="ligne-recap circuit">
-        <span class="vignette v64">${illu((x.exos[0] || { kind: 'pushup' }).kind, 62, 46)}</span>
-        <span class="recap-txt"><span class="recap-nom">${esc(x.nom || 'Circuit')}</span><span class="gris12">${esc(x.exos.map(e => e.nom).join(', '))}</span></span>
-        <span class="x-moyen">x${x.tours}</span>
-      </div>`
-    : `<div class="ligne-recap">
+  // Chaque exercice est affiché, y compris ceux à l'intérieur des circuits
+  const ligneExo = (x, series) => `<div class="ligne-recap">
         <span class="vignette v64">${illu(x.kind, 62, 46)}</span>
-        <span class="recap-txt"><span class="recap-nom">${esc(x.nom)}</span></span>
-        <span class="x-moyen">x${x.series}</span>
-      </div>`).join('');
+        <span class="recap-txt"><span class="recap-nom">${esc(x.nom)}</span>${x.note ? `<span class="gris12">${esc(x.note)}</span>` : ''}</span>
+        <span class="x-moyen">x${series}</span>
+      </div>`;
+  const items = R.items.map(x => x.type === 'circuit'
+    ? (x.exos.length ? `<div class="groupe-recap">
+        <div class="groupe-recap-haut">
+          <span class="groupe-recap-nom">${esc(x.nom || 'Circuit')}</span>
+          <span class="gris12">${x.tours} tour${x.tours > 1 ? 's' : ''} · ${x.exos.length} exo${x.exos.length > 1 ? 's' : ''} en alternance</span>
+        </div>
+        ${x.exos.map(e => ligneExo(e, Math.min(e.series, x.tours))).join('')}
+      </div>` : '')
+    : ligneExo(x, x.series)).join('');
 
   return `<div class="ecran">
     <header class="entete">

@@ -257,6 +257,11 @@ a { color: var(--jaune); }
 .x-moyen { font-family: var(--titre); font-size: 24px; }
 .btn-reglage { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px; border: 1px solid var(--bord); background: var(--surface2); color: var(--texte); display: flex; align-items: center; justify-content: center; }
 .btn-reglage-discret { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px; border: none; background: transparent; color: var(--gris); display: flex; align-items: center; justify-content: center; }
+.fleches { display: flex; flex-direction: column; gap: 2px; flex: 0 0 auto; }
+.fleches button { width: 36px; height: 27px; border-radius: 8px; border: 1px solid var(--bord); background: var(--surface2); color: var(--texte); display: flex; align-items: center; justify-content: center; }
+.fleches button:active { background: #2e2e2e; }
+.fleches button:disabled { opacity: 0.25; }
+.circuit-exo .fleches button { height: 24px; border-color: transparent; background: transparent; color: var(--gris); }
 .etape-circuit { display: flex; gap: 12px; align-items: stretch; }
 .rail { width: 64px; flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; }
 .pastille-circuit { width: 64px; height: 64px; border-radius: 20px; background: var(--jaune); color: #0a0a0a; display: flex; align-items: center; justify-content: center; }
@@ -315,7 +320,9 @@ a { color: var(--jaune); }
 .tuile-val { font-family: var(--titre); font-size: 30px; }
 .tuile-val.jaune { color: var(--jaune); }
 .ligne-recap { display: flex; gap: 12px; align-items: center; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--surface); border: 1px solid var(--bord); }
-.ligne-recap.circuit { border-color: #4a5200; }
+.groupe-recap { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px 8px; border-radius: 18px; border: 1px solid #4a5200; background: #0f1000; }
+.groupe-recap-haut { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 6px 2px; }
+.groupe-recap-nom { font-family: var(--titre); font-size: 22px; color: var(--jaune); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .recap-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .recap-nom { font-weight: 600; font-size: 15px; }
 
@@ -450,6 +457,20 @@ a { color: var(--jaune); }
 .num-aide { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; background: var(--jaune); color: #0a0a0a; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
 .texte-clair { font-size: 14px; color: #b5b5b5; line-height: 1.45; }
 .ligne-histo { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--bord); flex: 0 0 auto; gap: 10px; }
+.calendrier { flex: 0 0 auto; background: var(--surface); border: 1px solid var(--bord); border-radius: 18px; padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.cal-haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cal-titre { font-family: var(--titre); font-size: 24px; letter-spacing: 0.02em; text-transform: capitalize; }
+.btn-carre.petit { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: var(--surface2); }
+.btn-carre:disabled { opacity: 0.3; }
+.cal-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.cal-jour-sem { font-size: 12px; color: var(--gris); font-weight: 600; padding-bottom: 2px; }
+.jour { position: relative; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 14px; color: #6a6a6a; border: 1.5px solid transparent; background: transparent; }
+.jour.auj { border-color: #555; color: var(--texte); }
+.jour.fait { background: var(--jaune); color: #0a0a0a; font-weight: 700; }
+.jour.fait.choisi { box-shadow: 0 0 0 2px var(--fond), 0 0 0 4px var(--jaune); }
+.jour i { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: 9px; line-height: 1; }
+.cal-bilan { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--gris); padding: 2px 4px 0; }
+.cal-bilan strong { color: var(--texte); }
 .histo-duree { font-family: var(--titre); font-size: 22px; color: var(--jaune); white-space: nowrap; }
 
 /* ---------- Mode paysage : on demande de tourner le téléphone ---------- */

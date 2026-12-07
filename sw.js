@@ -5,13 +5,13 @@
    - Push : affiche les notifications « Reprise dans 10 s » / « C'est reparti ! ».
    Change le numéro de VERSION à chaque mise en ligne.
 ================================================================ */
-const VERSION = '2.0.4';
+const VERSION = '2.1.0';
 const CACHE = 'pdc-v2-' + VERSION;
 
 const FICHIERS = [
   './', 'index.html', 'manifest.json', 'logo.png', 'logoApp.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'css/app.css',
-  'js/app.js', 'js/store.js', 'js/model.js', 'js/runner.js', 'js/audio.js', 'js/push.js', 'js/coach.js', 'js/illustrations.js',
+  'js/app.js', 'js/store.js', 'js/model.js', 'js/runner.js', 'js/audio.js', 'js/push.js', 'js/coach.js', 'js/illustrations.js', 'js/ecran.js',
   'js/ui/commun.js', 'js/ui/accueil.js', 'js/ui/editeur.js', 'js/ui/biblio.js', 'js/ui/recap.js', 'js/ui/seance.js',
   'js/ui/reglages.js', 'js/ui/aide.js', 'js/ui/historique.js',
   'data/exercices.json', 'data/illustrations.json', 'data/seances-base.json',

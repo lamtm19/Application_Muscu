@@ -6,13 +6,14 @@ import { donnees, majReglages } from '../store.js';
 import { debloquer } from '../audio.js';
 import { entete, interrupteur, esc } from './commun.js';
 import * as push from '../push.js';
+import { garderAllume } from '../ecran.js';
 
 const INTERRUPTEURS = [
   ['decompte', 'Bips 3, 2, 1', 'Un bip à chacune des 3 dernières secondes du repos'],
   ['avant', 'Alerte avant la reprise', 'Te prévient quelques secondes avant la fin du repos'],
   ['reprise', 'Alerte « C’est reparti »', 'Au moment exact où la série doit commencer'],
   ['fin', 'Fin de série', 'Signal quand le temps de série est écoulé'],
-  ['ecran', 'Garder l’écran allumé', 'Bips précis à la seconde ; écran verrouillé, les notifications prennent le relais'],
+  ['ecran', 'Garder l’écran allumé', 'Tant que l’app est ouverte, l’écran ne s’éteint jamais (bips précis à la seconde)'],
 ];
 const MUSIQUE = [
   ['baisser', 'Baisser la musique', 'Le volume baisse pendant le bip puis remonte, comme Waze (à confirmer sur ton iPhone)'],
@@ -64,7 +65,7 @@ export function rendu() {
 }
 
 export const actions = {
-  basculer: el => { const k = el.dataset.k; majReglages({ [k]: !donnees.reglages[k] }); rendre(); },
+  basculer: el => { const k = el.dataset.k; majReglages({ [k]: !donnees.reglages[k] }); if (k === 'ecran') garderAllume(); rendre(); },
   avantS: el => { majReglages({ avantS: parseInt(el.dataset.v, 10) }); rendre(); },
   musique: el => { majReglages({ musique: el.dataset.k }); rendre(); },
   activerNotif: async () => { debloquer(); await push.activer(); rendre(); },

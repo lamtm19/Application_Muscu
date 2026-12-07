@@ -27,7 +27,7 @@
       "dureeEstimeeMin": 36,
       "id": "sa",
       "dossier": "perso",
-      "nom": "Pecs, triceps, dos",
+      "nom": "Dips & tractions",
       "items": [
         {
           "type": "exo",
@@ -156,7 +156,7 @@
       "dureeEstimeeMin": 36,
       "id": "sb",
       "dossier": "perso",
-      "nom": "Pecs, biceps, dos",
+      "nom": "Pompes lestées & rowing",
       "items": [
         {
           "type": "exo",

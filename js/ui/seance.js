@@ -11,9 +11,9 @@ import { feuilleExo, actionsFeuilleExo } from './editeur.js';
 import * as runner from '../runner.js';
 import * as push from '../push.js';
 import { debloquer, estDebloque } from '../audio.js';
+import { garderAllume } from '../ecran.js';
 
 let boucle = null;
-let verrou = null;            // Wake Lock (écran allumé)
 let panneau = null;           // null | 'apercu' | 'quitter' | 'edit'
 let edition = null;           // { exo, circuit } : copie de l'exo modifié en live edit
 
@@ -35,19 +35,10 @@ export function brancher() {
 
 function arreter() {
   clearInterval(boucle); boucle = null;
-  libererVerrou();
 }
 
-/* ---------- Écran allumé (Wake Lock) ---------- */
-export async function reprendreVerrou() {
-  if (!runner.run || runner.run.done || !donnees.reglages.ecran) return;
-  if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
-  try {
-    verrou = await navigator.wakeLock.request('screen');
-    verrou.addEventListener('release', () => { verrou = null; });
-  } catch { /* refusé (batterie faible…) */ }
-}
-function libererVerrou() { if (verrou) { verrou.release().catch(() => {}); verrou = null; } }
+/* ---------- Écran allumé : géré pour toute l'app par ecran.js ---------- */
+export function reprendreVerrou() { garderAllume(); }
 
 /* ---------- Calcul de ce qu'on affiche ---------- */
 function vue() {
