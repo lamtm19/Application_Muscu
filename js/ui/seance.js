@@ -186,7 +186,25 @@ function majLegere() {
   const pr = document.getElementById('prog');
   if (pr) pr.style.width = v.prog + '%';
 }
-export function apresRendu() { majLegere(); }
+export function apresRendu() {
+  majLegere();
+  ajusterNom();
+  document.fonts?.ready.then(ajusterNom); // la police des titres peut arriver après le rendu
+}
+
+/* Le nom de l'exercice est toujours affiché en entier : on réduit la taille
+   du texte jusqu'à ce qu'il tienne sur une ligne, puis on passe sur deux lignes. */
+function ajusterNom() {
+  const el = document.querySelector('#app .exo-nom');
+  if (!el) return;
+  el.classList.remove('deux-lignes');
+  for (let t = 34; t >= 22; t -= 2) {
+    el.style.fontSize = t + 'px';
+    if (el.scrollWidth <= el.clientWidth + 1) return;
+  }
+  el.style.fontSize = '';
+  el.classList.add('deux-lignes');
+}
 
 /* ---------- Actions ---------- */
 const editActions = actionsFeuilleExo(() => edition && { obj: edition.exo, circuit: edition.circuit }, () => rendre());

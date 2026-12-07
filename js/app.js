@@ -174,6 +174,7 @@ function soigner() {
 
 function ajusterHauteur(avecSoin = false) {
   const style = document.documentElement.style;
+  document.documentElement.classList.toggle('installee', estInstallee());
   if (!estInstallee()) { style.removeProperty('--h-app'); style.removeProperty('--bas'); return; }
   if (enPortrait() && !clavierOuvert()) {
     if (avecSoin && window.innerHeight < hauteurAttendue() - 4) {
@@ -208,6 +209,11 @@ document.addEventListener('focusout', ev => {
     reajusterBientot();
   }, 150);
 });
+// La page est un peu plus haute que la fenêtre tant qu'iOS ne l'a pas agrandie :
+// elle ne doit jamais défiler (l'app, fixée, reste en place de toute façon)
+window.addEventListener('scroll', () => {
+  if (window.scrollY !== 0 && !clavierOuvert()) window.scrollTo(0, 0);
+}, { passive: true });
 // Filet de sécurité : au premier toucher qui suit un rétrécissement
 document.addEventListener('touchend', () => {
   if (estInstallee() && enPortrait() && !clavierOuvert() && window.innerHeight < hauteurAttendue() - 4

@@ -46,6 +46,13 @@ button { font-family: inherit; cursor: pointer; padding: 0; color: inherit; touc
 h1, h2, h3, p { margin: 0; }
 a { color: var(--jaune); }
 
+/* Bug d'iOS 26 (WebKit 301108) : dans l'app installée, avec la barre d'état
+   transparente, iOS raccourcit la fenêtre (bande noire en bas) tant que la page
+   est moins haute que l'écran. On rend donc la page au moins aussi haute que
+   l'écran (hauteur + zone de la barre d'état) : iOS agrandit alors la fenêtre.
+   La classe « installee » est posée par js/app.js. */
+html.installee { min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); overscroll-behavior: none; }
+
 /* L'app est fixée en haut de l'écran. --h-app est calculée par js/app.js quand
    l'app est installée sur l'iPhone : c'est la hauteur réellement visible
    (iOS 26 coupe parfois le bas de l'écran, voir ajusterHauteur). */
@@ -342,9 +349,11 @@ a { color: var(--jaune); }
 .chrono .chiffre { display: inline-block; width: 0.44em; text-align: center; }
 .chrono .deux-points { display: inline-block; width: 0.24em; text-align: center; }
 .avant-nom { margin-top: 20px; height: 16px; flex: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--gris); }
-.ligne-exo-nom { position: relative; width: 100%; margin-top: 4px; height: 36px; flex: 0 0 36px; display: flex; justify-content: center; }
-.exo-nom { max-width: 100%; font-family: var(--titre); font-size: 34px; line-height: 36px; height: 36px; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ligne-exo-nom:has(.btn-crayon) .exo-nom { max-width: calc(100% - 96px); }
+.ligne-exo-nom { position: relative; width: 100%; margin-top: 4px; min-height: 36px; flex: 0 0 auto; display: flex; justify-content: center; align-items: center; }
+/* Jamais de « … » : js/ui/seance.js réduit la taille, puis passe sur deux lignes */
+.exo-nom { width: 100%; max-width: 100%; font-family: var(--titre); font-size: 34px; line-height: 36px; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; }
+.exo-nom.deux-lignes { white-space: normal; font-size: 24px; line-height: 26px; overflow-wrap: anywhere; }
+.ligne-exo-nom:has(.btn-crayon) .exo-nom { width: calc(100% - 96px); max-width: calc(100% - 96px); }
 .btn-crayon { position: absolute; right: 0; top: -4px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--bord); background: var(--surface); color: var(--gris); display: flex; align-items: center; justify-content: center; }
 .cases { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 12px; height: 26px; flex: 0 0 26px; }
 .cases-mot { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gris); margin-right: 4px; }
